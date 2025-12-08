@@ -15,7 +15,7 @@ def create_stars(num_stars, screen_width, screen_height):
 
 
 def update_stars(stars, speed, screen_height, screen_width):
-    """Move stars downward, and wrap them to the top when they leave the screen."""
+    """Move stars down then back to the top"""
     for star in stars:
         star[1] += speed
         if star[1] > screen_height:
@@ -24,15 +24,15 @@ def update_stars(stars, speed, screen_height, screen_width):
 
 
 def draw_stars(screen, stars):
-    """Draw the animated starfield background."""
+    """Draw backround"""
     for star in stars:
         pygame.draw.circle(screen, (255, 255, 255), star, 2)
 
 
 def load_maze():
     """
-    Define the maze layout.
-    Legend:
+    Maze layout.
+    
       # = wall
       . = open path
       P = player start
@@ -61,10 +61,11 @@ def load_maze():
     ]
     maze = [list(row) for row in raw_maze]
     return maze
-
+    """For each row in raw_maze, turn that string into a list of characters."""
 
 def find_player(maze):
-    """Find the starting position of the player (P)."""
+    """turns the text maze into a 2D grid, and find_player searches that grid to 
+       find the coordinates of "P", the starting player position."""
     for y, row in enumerate(maze):
         for x, cell in enumerate(row):
             if cell == "P":
@@ -101,6 +102,7 @@ def move_player(maze, player_pos, direction):
 
     target_cell = maze[new_y][new_x]
 
+##checks what kind of tile the player is trying to move onto
     if target_cell == "#":
         return player_pos, "blocked"
     elif target_cell == "E":
@@ -157,23 +159,22 @@ def draw_maze(screen, maze, moves_count, coins_collected, total_coins, win, font
 
             pygame.draw.rect(screen, color, rect)
 
-    # Draw HUD background
+    
     hud_rect = pygame.Rect(0, 0, screen.get_width(), HUD_HEIGHT)
     pygame.draw.rect(screen, (15, 20, 35), hud_rect)
 
-    # Moves text
+
     moves_text = font.render(f"Moves: {moves_count}", True, HUD_TEXT_COLOR)
     screen.blit(moves_text, (10, 10))
 
-    # Coins text
+
     coins_text = font.render(f"Coins: {coins_collected}/{total_coins}", True, HUD_TEXT_COLOR)
     screen.blit(coins_text, (200, 10))
 
-    # Instructions
+
     inst_text = font.render("W/A/S/D or Arrows to move • ESC to quit", True, HUD_TEXT_COLOR)
     screen.blit(inst_text, (10, HUD_HEIGHT - 28))
 
-    # Win message
     if win:
         msg = font.render("You reached the exit! Press ESC to quit.", True, (255, 230, 100))
         msg_rect = msg.get_rect(center=(screen.get_width() // 2, HUD_HEIGHT // 2))
