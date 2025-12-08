@@ -2,9 +2,9 @@ import sys
 import random
 import pygame
 
-# -------------------------------
-# Pygame Maze Game with Coins + Simple Animated Background
-# -------------------------------
+# -------------------
+# Pygame Maze Game 
+# -------------------
 
 def create_stars(num_stars, screen_width, screen_height):
     """Generate a list of star positions for the animated background."""
